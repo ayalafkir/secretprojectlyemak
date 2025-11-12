@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>aya lwa3ra 9adat hadchi</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@3.7.1/dist/chart.min.js"></script>
+    <style>
+        .game-screen {
+            background-color: #2d3748; 
+            border: 4px solid #4a5568; 
+            box-shadow: 0 0 0 6px #1a202c, 0 10px 15px -3px rgba(0, 0, 0, 0.5);
+            min-height: 80vh;
+        }
+        .text-pixel {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+            text-shadow: 2px 2px #000;
+        }
+        .rpg-button {
+            border: 2px solid #a0aec0;
+            box-shadow: 4px 4px 0 #4a5568;
+            transition: all 0.1s;
+        }
+        .rpg-button:hover {
+            box-shadow: 2px 2px 0 #4a5568;
+            transform: translate(2px, 2px);
+        }
+        .rpg-button.active {
+            background-color: #48bb78;
+            box-shadow: 0 0 0 #4a5568;
+            transform: translate(2px, 2px);
+            color: #1a202c;
+        }
+        .stat-bar {
+            background-color: #f56565; 
+            box-shadow: 1px 1px #000;
+        }
+        .quest-box {
+            border: 2px solid #a0aec0;
+            background-color: rgba(30, 41, 59, 0.9); 
+        }
+        
+        .meal-tab-button {
+            background-color: #4a5568;
+            border: 1px solid #718096;
+            transition: all 0.2s;
+        }
+        .meal-tab-button:hover {
+            background-color: #718096;
+        }
+        .meal-tab-button.active {
+            background-color: #f6ad55; 
+            color: #2d3748;
+            font-weight: bold;
+        }
+        
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 350px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+        }
+    </style>
+</head>
+<body class="bg-gray-900 flex items-center justify-center p-4 min-h-screen text-gray-100">
+
+    <div id="app" class="w-full max-w-4xl game-screen rounded-lg p-6 text-pixel">
+
+        <h1 class="text-3xl font-bold text-yellow-400 mb-6 text-center text-pixel tracking-wider">
+            <span class="bg-yellow-800 px-3 py-1 rounded-md shadow-lg">wa akhiran drto:FITNESS QUEST</span>
+        </h1>
+
+        
+        <div class="flex space-x-2 md:space-x-4 mb-6 justify-center">
+            <button class="rpg-button p-3 rounded-md text-sm md:text-base active" data-tab="stats">LBEDYA</button>
+            <button class="rpg-button p-3 rounded-md text-sm md:text-base" data-tab="workout">TAMARIN O DAKCHI</button>
+            <button class="rpg-button p-3 rounded-md text-sm md:text-base" data-tab="nutrition">L9ESSS</button>
+        </div>
+
+    
+        <div id="content-container" class="quest-box p-4 md:p-6 rounded-lg">
+            <div id="stats" class="tab-content">
+                <h2 class="text-2xl text-green-400 mb-4 border-b border-gray-600 pb-2">LBEDYA 3AWTANI</h2>
+              
+                <div class="space-y-4">
+                    <div class="bg-gray-800 p-4 rounded-md">
+                        <h3 class="text-xl text-yellow-300 mb-2">MA TAYASARAMINA L MOTIVATION</h3>
+                        <p class="text-base leading-relaxed">si amine lghzal kntmna tkon fi a7san l2a7wal awel haja rah had lprograme khda liya lwe9t wa aljohd ida matebe3tihch anji nbetbtek wadi7? hawelt nkhelih simple ma3reftch ndir tsawer 9odam kola exercice dakchi elach siiir 9eleb 3la rassek labghiti tshah o tgeder ana ghir wliya o lmakla rah 3aweni chatgpt lhbib d9albi lmosanid rasmi dyali o lamatebe3tihch 3ref ana chaytana 9ad mana3ak 🙂 </p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="workout" class="tab-content hidden">
+                <h2 class="text-2xl text-green-400 mb-4 border-b border-gray-600 pb-2">3ENDK 4J IDA MATEBE3TIHOM 9EWETIHA (BSOT FATI)</h2>
+                <p class="mb-4 text-sm text-gray-400">NTA RAK 9DIM F LASAN FAHEM LCONCEPT O DKCHI FLWL KTBDA BWEZN KHFIF O FKOLA HISSA KTZID TE9EL MATNSACH WAHED 60S DYAL RAHA BIN KOLA TMRIN </p>
+                
+                <div class="space-y-4">
+                    
+                    <div class="bg-gray-800 p-4 rounded-md">
+                        <h3 class="text-xl text-yellow-300 mb-2">Day 1: Lbzazel & Triceps (The Power-Up)</h3>
+                        <ul class="list-disc list-inside ml-2 space-y-2 text-base">
+                            <li class="pt-1">Incline Dumbbell Press (For Upper Chest)</li>
+                            <li class="pt-1">Barbell Bench Press (Heavy Lift)</li>
+                            <li class="pt-1">Cable Fly (Mid-to-Upper Chest)</li>
+                            <li class="pt-1">Overhead Triceps Extension</li>
+                            <li class="pt-1">Triceps Pushdowns (Rope)</li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-gray-800 p-4 rounded-md">
+                        <h3 class="text-xl text-yellow-300 mb-2">Day 2:dorso chbab & Biceps (The Pull)</h3>
+                        <ul class="list-disc list-inside ml-2 space-y-2 text-base">
+                            <li class="pt-1">Pull-ups / Lat Pulldowns</li>
+                            <li class="pt-1">Barbell Rows</li>
+                            <li class="pt-1">Single-Arm Dumbbell Row</li>
+                            <li class="pt-1">Hammer Curls (For Arm Width)</li>
+                            <li class="pt-1">Bicep Curls (Standing)</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="bg-gray-800 p-4 rounded-md">
+                        <h3 class="text-xl text-yellow-300 mb-2">Day 3: lfkhaad & Shoulders (The Stamina)</h3>
+                        <ul class="list-disc list-inside ml-2 space-y-2 text-base">
+                            <li class="pt-1">Barbell Squats (The Foundation)</li>
+                            <li class="pt-1">Leg Press</li>
+                            <li class="pt-1">Leg Extensions (Quads)</li>
+                            <li class="pt-1">Seated Dumbbell Shoulder Press</li>
+                            <li class="pt-1">Lateral Raises (For Arm "Caps")</li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-gray-800 p-4 rounded-md">
+                        <h3 class="text-xl text-yellow-300 mb-2">Day 4: Core & Auxiliary (The Finisher)</h3>
+                        <ul class="list-disc list-inside ml-2 space-y-2 text-base">
+                            <li class="pt-1">Hanging Leg Raises (Advanced Abs)</li>
+                            <li class="pt-1">Cable Crunches (Heavy Abs)</li>
+                            <li class="pt-1">Face Pulls (Shoulder Health)</li>
+                            <li class="pt-1">Cardio: $20$ mins HIIT or $30$ mins steady state.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+           
+            <div id="nutrition" class="tab-content hidden">
+                <h2 class="text-2xl text-green-400 mb-4 border-b border-gray-600 pb-2">AHAM HAJA WLIHIYA LMAKLAAA</h2>
+                
+               
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-3 text-center mb-6">
+                    <div class="bg-gray-800 p-3 rounded-md">
+                        <h4 class="text-sm text-yellow-300">Energy (Cals)</h4>
+                        <p class="text-2xl text-green-400">2400 matfothach layrda 3lik </p>
+                    </div>
+                    <div class="bg-gray-800 p-3 rounded-md">
+                        <h4 class="text-sm text-yellow-300">Protein (XP)</h4>
+                        <p class="text-2xl text-green-400">187 g laaaboda</p>
+                    </div>
+                    <div class="bg-gray-800 p-3 rounded-md">
+                        <h4 class="text-sm text-yellow-300">Fats (Health)</h4>
+                        <p class="text-2xl text-green-400">67 g laboka</p>
+                    </div>
+                    <div class="bg-gray-800 p-3 rounded-md">
+                        <h4 class="text-sm text-yellow-300">Carbs (Fuel)</h4>
+                        <p class="text-2xl text-green-400"> 260 g bteytaat o dkchi</p>
+                    </div>
+                </div>
+
+             
+                <div class="chart-container mb-6">
+                    <canvas id="macroChart"></canvas>
+                </div>
+
+            
+                <h3 class="text-2xl text-green-400 mb-4 border-b border-gray-600 pb-2">Meal Explorer</h3>
+                <div class="flex flex-wrap gap-2 mb-4">
+                    <button class="meal-tab-button p-2 rounded-md text-sm active" data-meal-tab="breakfast">🌅 lftor li darori</button>
+                    <button class="meal-tab-button p-2 rounded-md text-sm" data-meal-tab="lunch">🍽️ lghada2</button>
+                    <button class="meal-tab-button p-2 rounded-md text-sm" data-meal-tab="dinner">🥩 l3acha2</button>
+                    <button class="meal-tab-button p-2 rounded-md text-sm" data-meal-tab="snacks">🏋️ ma 9abla lasan makanch 3endk lasan i kolha msam7ak</button>
+                </div>
+
+                <div class="bg-gray-800 p-4 rounded-md">
+                    <div id="breakfast" class="meal-tab-content">
+                        <h4 class="text-xl text-yellow-300 mb-3">lfotor (The Energy Core(hadchi li 9al gpt malk tfhem 7sen mno))</h4>
+                        <div class="grid md:grid-cols-2 gap-4 text-sm">
+                            <div>
+                                <h5 class="text-lg text-blue-300 mb-1">Option A: High Protein Scramble</h5>
+                                <ul class="list-disc list-inside">
+                                    <li>Protein: 4 egg whites + 2 whole eggs la3sak kolhom kamlin</li>
+                                    <li>Volume/Fiber: Large handful of spinach hadi ana o ma3rftch chtkon</li>
+                                    <li>Carbs: 1 slice whole-wheat toast or 1 small banana sir m3a khiyar lbanana</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h5 class="text-lg text-blue-300 mb-1">Option B: The Power Bowl</h5>
+                                <ul class="list-disc list-inside">
+                                    <li>Protein: 1 scoop Whey li ma3ndkch or 1 cup Greek Yogurt emm t9ed tchrih</li>
+                                    <li>Carbs/Fiber: 50 g dry weight oatmeal</li>
+                                    <li>Fats/Flavor: 1 tbsp chia seeds or 5-10 almonds dkchi li mafhmtoch mkndirch hdah ta3li9 </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="lunch" class="meal-tab-content hidden">
+                        <h4 class="text-xl text-yellow-300 mb-3">Lunch (Mid-Day Reload)</h4>
+                        <div class="text-sm">
+                            <h5 class="text-lg text-blue-300 mb-1">The Lean Plate</h5>
+                            <ul class="list-disc list-inside">
+                                <li>Protein: 150 g Cooked Chicken Breast a777 lprotin b ta2 </li>
+                                <li>Carbs: 100 g Cooked White Rice or Sweet Potato o tani ela hsab chmtybin likom dok wjouh ne7s</li>
+                                <li>Volume: Large portion of steamed broccoli or green beans</li>
+                                <li>Fats: 1 tsp olive oil</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div id="dinner" class="meal-tab-content hidden">
+                        <h4 class="text-xl text-yellow-300 mb-3">lghada2 (The Grand Feast)</h4>
+                        <div class="text-sm">
+                            <h5 class="text-lg text-blue-300 mb-1">The Heavy Hitter</h5>
+                            <ul class="list-disc list-inside">
+                                <li>Protein: 150 g Lean Steak or Salmon hhh eyeh salamon wakha</li>
+                                <li>Carbs: 50 g dry weight Pasta or Quinoa hadchi ziiyn</li>
+                                <li>Volume/Fiber: A large mixed green salad with cucumber and tomatoes, using balsamic vinegar or a light vinaigrette. emmm mafhemtch 9ol l gpt ychre7 lik </li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div id="snacks" class="meal-tab-content hidden">
+                        <h4 class="text-xl text-yellow-300 mb-3">9abla lasan (The Potion)</h4>
+                        <div class="grid md:grid-cols-2 gap-4 text-sm">
+                            <div>
+                                <h5 class="text-lg text-blue-300 mb-1">Option A: Pre-Workout Fuel</h5>
+                                <ul class="list-disc list-inside">
+                                    <li>1 banana</li>
+                                    <li>1 shot of espresso/black coffee</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h5 class="text-lg text-blue-300 mb-1">Option B: Post-Workout Recovery</h5>
+                                <ul class="list-disc list-inside">
+                                    <li>1.5 scoops protein powder</li>
+                                    <li>1 piece of fruit (apple or orange)</li>
+                                    <li>aham haaja fhadchi kolo howa lmakla wra lasan hadi homa ky9oloha zedtha bac nban fahma 
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <h3 class="text-2xl text-green-400 mt-6 mb-4 border-b border-gray-600 pb-2">Key Cutting Rules</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm">
+                    <div class="bg-gray-800 p-4 rounded-md flex items-center">
+                        <span class="text-3xl mr-3">💧</span>
+                        <div>
+                            <h5 class="text-lg text-blue-300">lwater</h5>
+                            <p>3eregha myhat mn 3.4l lahafdek bl2akhas m3a dak dwa li ktchrebo creatin .</p>
+                        </div>
+                    </div>
+                    <div class="bg-gray-800 p-4 rounded-md flex items-center">
+                        <span class="text-3xl mr-3">🥦</span>
+                        <div>
+                            <h5 class="text-lg text-blue-300">Vegetables (Volume Hack)</h5>
+                            <p>Fill half your plate with non-starchy veggies. gpt 9al</p>
+                        </div>
+                    </div>
+                    <div class="bg-gray-800 p-4 rounded-md flex items-center">
+                        <span class="text-3xl mr-3">🚫</span>
+                        <div>
+                            <h5 class="text-lg text-blue-300">No Liquid Calories</h5>
+                            <p>Avoid sugary drinks, sodas, and juices. yaaaak sma3t</p>
+                        </div>
+                    </div>
+                    <div class="bg-gray-800 p-4 rounded-md flex items-center">
+                        <span class="text-3xl mr-3">⚖️</span>
+                        <div>
+                            <h5 class="text-lg text-blue-300">Weigh Everything</h5>
+                            <p>Use a food scale for accuracy at the start.eyeh eyeh wakha nchaalah</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+        
+    </div>
+
+    <script>
+        let nutritionChart = null;
+
+       
+        function initNutritionChart() {
+            const ctx = document.getElementById('macroChart').getContext('2d');
+            
+            const proteinGrams = 187;
+            const fatGrams = 67;
+            const carbGrams = 260;
+
+            const proteinCalories = proteinGrams * 4;
+            const fatCalories = fatGrams * 9;
+            const carbCalories = carbGrams * 4;
+            
+            nutritionChart = new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Protein (kcal)', 'Fats (kcal)', 'Carbs (kcal)'],
+                    datasets: [{
+                        label: 'Calorie Breakdown',
+                        data: [proteinCalories, fatCalories, carbCalories],
+                        backgroundColor: [
+                            'rgba(54, 162, 235, 0.8)', 
+                            'rgba(255, 99, 132, 0.8)', 
+                            'rgba(75, 192, 192, 0.8)'  
+                        ],
+                        borderColor: [
+                            'rgba(54, 162, 235, 1)',
+                            'rgba(255, 99, 132, 1)',
+                            'rgba(75, 192, 192, 1)'
+                        ],
+                        borderWidth: 1,
+                        hoverOffset: 4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                color: '#a0aec0' 
+                            }
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    let label = context.label || '';
+                                    if (label) {
+                                        label += ': ';
+                                    }
+                                    if (context.parsed !== null) {
+                                        label += context.parsed + ' kcal';
+                                    }
+                                    return label;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        function showTab(tabId) {
+           
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.add('hidden');
+            });
+           
+            document.querySelectorAll('.rpg-button').forEach(button => {
+                button.classList.remove('active');
+            });
+
+            const selectedContent = document.getElementById(tabId);
+            const selectedButton = document.querySelector(`.rpg-button[data-tab="${tabId}"]`);
+
+            if (selectedContent) {
+                selectedContent.classList.remove('hidden');
+            }
+            if (selectedButton) {
+                selectedButton.classList.add('active');
+            }
+
+       
+            if (tabId === 'nutrition' && !nutritionChart) {
+                initNutritionChart();
+            }
+        }
+
+        function showMealTab(tabId) {
+           
+            document.querySelectorAll('.meal-tab-content').forEach(content => {
+                content.classList.add('hidden');
+            });
+           
+            document.querySelectorAll('.meal-tab-button').forEach(button => {
+                button.classList.remove('active');
+            });
+
+    
+            const selectedContent = document.getElementById(tabId);
+            const selectedButton = document.querySelector(`.meal-tab-button[data-meal-tab="${tabId}"]`);
+
+            if (selectedContent) {
+                selectedContent.classList.remove('hidden');
+            }
+            if (selectedButton) {
+                selectedButton.classList.add('active');
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+          
+            document.querySelectorAll('.rpg-button').forEach(button => {
+                button.addEventListener('click', (e) => {
+                    const tabId = e.target.getAttribute('data-tab');
+                    showTab(tabId);
+                });
+            });
+
+          
+            showTab('stats');
+
+           
+            document.querySelectorAll('.meal-tab-button').forEach(button => {
+                button.addEventListener('click', (e) => {
+                  
+                    const tabId = e.currentTarget.getAttribute('data-meal-tab');
+                    showMealTab(tabId);
+                });
+            });
+
+            
+            showMealTab('breakfast');
+        });
+    </script>
+</body>
+</html>
